@@ -232,3 +232,71 @@ a { color: inherit; }
   .about-skills { border-right: 0; border-bottom: 1px solid var(--line); }
   .project-list { grid-template-columns: 1fr; }
 }
+
+/* ---------- PROJECT CARD BISA DIKLIK + MODAL ---------- */
+button.project-card {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+button.project-card:hover,
+button.project-card:focus-visible {
+  border-color: var(--red-bright);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(179, 20, 26, .25);
+  outline: none;
+}
+
+.project-footer {
+  display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+}
+.project-footer .project-status { margin-top: 0; }
+.project-hint { font-size: .75rem; color: var(--muted); transition: color .2s; }
+button.project-card:hover .project-hint { color: var(--red-bright); }
+
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; padding: 1rem;
+  background: rgba(0, 0, 0, .75);
+  backdrop-filter: blur(4px);
+  animation: fade-in .2s ease;
+}
+.modal {
+  position: relative;
+  width: min(100%, 520px);
+  padding: 2rem;
+  background: linear-gradient(160deg, #1a0506, #0a0a0a 60%);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--red-bright);
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+  animation: pop-in .25s ease;
+}
+.modal-close {
+  position: absolute; top: .8rem; right: 1rem;
+  background: none; border: 0; color: var(--muted);
+  font-size: 1.8rem; line-height: 1; cursor: pointer;
+}
+.modal-close:hover { color: var(--red-bright); }
+.modal-title {
+  font-family: 'Oswald', sans-serif; text-transform: uppercase;
+  font-weight: 500; font-size: 1.8rem; line-height: 1.15; margin: .2rem 0 .8rem;
+}
+.modal-detail { color: var(--text); font-size: .95rem; margin-top: 1rem; }
+.modal-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+.modal-tools li {
+  padding: .2rem .8rem; font-size: .8rem;
+  border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px;
+}
+.modal-link {
+  display: inline-block; margin-top: 1.5rem; padding: .6rem 1.4rem;
+  background: var(--red); color: #fff; border-radius: 6px;
+  font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .05em;
+  text-decoration: none; transition: background .2s;
+}
+.modal-link:hover { background: var(--red-bright); }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
